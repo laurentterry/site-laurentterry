@@ -139,7 +139,7 @@ def head(title, desc, path, extra=""):
 <a class="skip" href="#contenu">Aller au contenu</a>
 <p class="promo"><a href="{CERCLE}">Deux nouvelles offertes : entrez dans le Cercle →</a></p>
 <header class="top">
-  <a class="sig" href="index.html" aria-label="Laurent Terry, romancier, accueil"><span class="sn">Laurent Terry</span><span class="sr">Romancier</span></a>
+  <a class="sig" href="index.html" aria-label="Laurent Terry, romancier, accueil"><span class="sn">Laurent Terry</span></a>
   <nav class="nav" aria-label="Navigation principale">
     <a href="lorsque-le-palmier-pleure.html">West Emerton</a><a href="romans.html">Romans</a><a href="bio.html">Biographie</a><a href="index.html#cercle">Newsletter</a><a href="contact.html">Contact</a>
   </nav>
@@ -152,7 +152,7 @@ def foot():
     return f'''</main>
 <footer class="foot band">
   <div class="fgrid">
-    <div><a class="sig" href="index.html"><span class="sn">Laurent Terry</span><span class="sr">Romancier</span></a>
+    <div><a class="sig" href="index.html"><span class="sn">Laurent Terry</span></a>
     <p class="muted">J’écris des thrillers. Le premier tome de la série West Emerton, <a href="lorsque-le-palmier-pleure.html">Lorsque le palmier pleure</a>, est le meilleur point d’entrée.</p></div>
     <div><h2 class="fh">Me suivre</h2><p class="links">{soc}</p></div>
     <div><h2 class="fh">Écrire</h2><p>{mail()}</p><p><a href="mentions-legales.html">Mentions légales</a></p></div>
