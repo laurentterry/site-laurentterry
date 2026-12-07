@@ -301,7 +301,7 @@ def legal():
 <section class="band"><div class="prose">
 <h1 class="h1">Mentions légales</h1>
 <p><b>Éditeur du site :</b> Laurent Terry (nom de plume). Contact : {mail()}</p>
-<p><b>Hébergement :</b> {todo("nom et adresse de l’hébergeur, une fois choisi")}</p>
+<p><b>Hébergement :</b> Netlify, Inc., San Francisco, Californie (États-Unis), netlify.com</p>
 <p><b>Propriété intellectuelle :</b> les textes, couvertures et photographies de ce site sont la propriété de leur auteur. Toute reproduction sans autorisation est interdite.</p>
 <p><b>Données personnelles :</b> ce site ne dépose aucun cookie de suivi. L’inscription à la newsletter est gérée par Mailchimp, selon sa propre politique de confidentialité.</p>
 </div></section>
