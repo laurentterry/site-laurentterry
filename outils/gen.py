@@ -128,6 +128,7 @@ def head(title, desc, path, extra=""):
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,300..800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
+<script src="js/consent.js" defer></script>
 {extra}</head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
@@ -149,10 +150,14 @@ def foot():
     <div><a class="sig" href="index.html"><span class="sn">Laurent <b>TERRY</b></span><span class="sr">Romancier</span></a>
     <p class="muted">J’écris des thrillers. Le premier tome de la série West Emerton, <a href="lorsque-le-palmier-pleure.html">Lorsque le palmier pleure</a>, est le meilleur point d’entrée.</p></div>
     <div><h2 class="fh">Me suivre</h2><p class="links">{soc}</p></div>
-    <div><h2 class="fh">Écrire</h2><p>{mail()}</p><p><a href="mentions-legales.html">Mentions légales</a></p></div>
+    <div><h2 class="fh">Écrire</h2><p>{mail()}</p><p><a href="mentions-legales.html">Mentions légales</a> · <a href="#" id="cookies">Gérer les cookies</a></p></div>
   </div>
   <p class="muted small">© Laurent Terry. Tous droits réservés.</p>
 </footer>
+<div class="consent" id="consent" role="dialog" aria-label="Cookies de mesure d’audience" hidden>
+  <p>J’utilise Google Analytics pour savoir combien de lecteurs visitent ce site. Ces cookies ne sont déposés qu’avec votre accord. <a href="mentions-legales.html#donnees">En savoir plus</a></p>
+  <div class="cb"><button type="button" data-c="yes">Accepter</button><button type="button" data-c="no">Refuser</button></div>
+</div>
 </body>
 </html>
 '''
@@ -303,7 +308,7 @@ def legal():
 <p><b>Éditeur du site :</b> Laurent Terry (nom de plume). Contact : {mail()}</p>
 <p><b>Hébergement :</b> Netlify, Inc., San Francisco, Californie (États-Unis), netlify.com</p>
 <p><b>Propriété intellectuelle :</b> les textes, couvertures et photographies de ce site sont la propriété de leur auteur. Toute reproduction sans autorisation est interdite.</p>
-<p><b>Données personnelles :</b> ce site ne dépose aucun cookie de suivi. L’inscription à la newsletter est gérée par Mailchimp, selon sa propre politique de confidentialité.</p>
+<p id="donnees"><b>Données personnelles et cookies :</b> avec votre accord uniquement, ce site utilise Google Analytics (Google Ireland Ltd) pour mesurer son audience de façon statistique. Ces cookies sont conservés 13 mois au plus et votre choix est mémorisé pendant la même durée. Vous pouvez le modifier à tout moment via le lien « Gérer les cookies » en bas de page. Sans votre accord, aucun cookie de mesure n’est déposé. L’inscription à la newsletter est gérée par Mailchimp, selon sa propre politique de confidentialité.</p>
 </div></section>
 ''' + foot()
 
