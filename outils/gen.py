@@ -107,11 +107,11 @@ def cover(b, cls="cv", paper=False):
     return (f'<div class="{cls} tcv" style="--t:{b["tone"]}" role="img" aria-label="Couverture de {E(b["title"])}">'
             f'<span class="tn">Laurent <b>TERRY</b></span><span class="tt">{E(b["title"])}</span><span class="tl">{E(lab)}</span></div>')
 
-CF_TOKEN = ""  # jeton Cloudflare Web Analytics
+CF_TOKEN = "008ce07a6a8d4a6db7d5ef7412097a16"  # jeton Cloudflare Web Analytics
 
 def beacon():
     if not CF_TOKEN: return ""
-    return "<script defer src=\"https://static.cloudflareinsights.com/beacon.min.js\" data-cf-beacon='{\"token\": \"" + CF_TOKEN + "\"}'></script>\n"
+    return "<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{\"token\": \"" + CF_TOKEN + "\"}'></script>\n"
 
 def head(title, desc, path, extra=""):
     url = SITE + "/" + path
