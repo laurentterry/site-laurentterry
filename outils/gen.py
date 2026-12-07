@@ -306,7 +306,7 @@ def legal():
 <section class="band"><div class="prose">
 <h1 class="h1">Mentions légales</h1>
 <p><b>Éditeur du site :</b> Laurent Terry (nom de plume). Contact : {mail()}</p>
-<p><b>Hébergement :</b> Netlify, Inc., San Francisco, Californie (États-Unis), netlify.com</p>
+<p><b>Hébergement :</b> GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis, github.com</p>
 <p><b>Propriété intellectuelle :</b> les textes, couvertures et photographies de ce site sont la propriété de leur auteur. Toute reproduction sans autorisation est interdite.</p>
 <p id="donnees"><b>Données personnelles et cookies :</b> avec votre accord uniquement, ce site utilise Google Analytics (Google Ireland Ltd) pour mesurer son audience de façon statistique. Ces cookies sont conservés 13 mois au plus et votre choix est mémorisé pendant la même durée. Vous pouvez le modifier à tout moment via le lien « Gérer les cookies » en bas de page. Sans votre accord, aucun cookie de mesure n’est déposé. L’inscription à la newsletter est gérée par Mailchimp, selon sa propre politique de confidentialité.</p>
 </div></section>
@@ -328,5 +328,9 @@ pages = [""] + [n[:-5] for n in files if n not in ("index.html", "404.html")]
 open(os.path.join(OUT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{SITE}/{p}</loc></url>\n" for p in pages) + "</urlset>\n")
 open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
 open(os.path.join(OUT, "_redirects"), "w").write("/elementor-494  /normalite  301\n/elementor-494/  /normalite  301\n/?page_id=322  /bio  301\n")
+open(os.path.join(OUT, "CNAME"), "w").write("laurentterry.com\n")
+open(os.path.join(OUT, ".nojekyll"), "w").write("")
+os.makedirs(os.path.join(OUT, "elementor-494"), exist_ok=True)
+open(os.path.join(OUT, "elementor-494", "index.html"), "w", encoding="utf-8").write('<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Normalité · Laurent Terry</title><link rel="canonical" href="' + SITE + '/normalite"><meta http-equiv="refresh" content="0; url=/normalite"><meta name="robots" content="noindex"></head><body><p><a href="/normalite">Normalité</a></p></body></html>')
 open(os.path.join(OUT, "favicon.svg"), "w").write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="#fff"/><rect x="5" y="5" width="3" height="22" fill="#b3131b"/><text x="11" y="24" font-family="Arial,Helvetica,sans-serif" font-weight="800" font-size="20" fill="#111">T</text></svg>')
 print("ok", len(files))
