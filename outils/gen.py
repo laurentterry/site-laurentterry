@@ -109,6 +109,8 @@ def cover(b, cls="cv", paper=False):
 
 CF_TOKEN = "008ce07a6a8d4a6db7d5ef7412097a16"  # jeton Cloudflare Web Analytics
 
+SIG = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "signature.svg"), encoding="utf-8").read().replace(' role="img" aria-label="Laurent Terry"', ' aria-hidden="true" focusable="false"').replace("<title>Laurent Terry</title>", "")
+
 def beacon():
     if not CF_TOKEN: return ""
     return "<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{\"token\": \"" + CF_TOKEN + "\"}'></script>\n"
@@ -132,14 +134,14 @@ def head(title, desc, path, extra=""):
 <meta property="og:locale" content="fr_FR">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,300..800&family=Kaushan+Script&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,300..800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
 {beacon()}{extra}</head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
 <p class="promo"><a href="{CERCLE}">Deux nouvelles offertes : entrez dans le Cercle →</a></p>
 <header class="top">
-  <a class="sig" href="index.html" aria-label="Laurent Terry, romancier, accueil"><span class="sn">Laurent Terry</span></a>
+  <a class="sig" href="index.html" aria-label="Laurent Terry, romancier, accueil"><span class="sn">{SIG}</span></a>
   <nav class="nav" aria-label="Navigation principale">
     <a href="lorsque-le-palmier-pleure.html">West Emerton</a><a href="romans.html">Romans</a><a href="bio.html">Biographie</a><a href="index.html#cercle">Newsletter</a><a href="contact.html">Contact</a>
   </nav>
@@ -152,7 +154,7 @@ def foot():
     return f'''</main>
 <footer class="foot band">
   <div class="fgrid">
-    <div><a class="sig" href="index.html"><span class="sn">Laurent Terry</span></a>
+    <div><a class="sig" href="index.html" aria-label="Laurent Terry, accueil"><span class="sn">{SIG}</span></a>
     <p class="muted">J’écris des thrillers. Le premier tome de la série West Emerton, <a href="lorsque-le-palmier-pleure.html">Lorsque le palmier pleure</a>, est le meilleur point d’entrée.</p></div>
     <div><h2 class="fh">Me suivre</h2><p class="links">{soc}</p></div>
     <div><h2 class="fh">Écrire</h2><p>{mail()}</p><p><a href="mentions-legales.html">Mentions légales</a></p></div>
