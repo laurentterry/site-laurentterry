@@ -328,7 +328,7 @@ def cercle_block(h1=False):
 def newsletter():
     return head("Newsletter · Laurent Terry", "Inscrivez-vous à la lettre d’information de Laurent Terry et recevez en cadeau sa nouvelle Pour l’éternité.", "newsletter", promo=False) + cercle_block(True) + foot()
 
-AMAZON_AUTEUR = azs("Laurent Terry livres")  # à remplacer par l'URL de la page auteur Amazon
+AMAZON_AUTEUR = "https://www.amazon.fr/stores/Laurent-Terry/author/B004MQ8LMM"
 
 def liens():
     items = [
