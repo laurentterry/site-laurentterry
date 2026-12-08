@@ -92,7 +92,10 @@ a:hover{color:var(--redt)}
 .sign img{box-shadow:0 12px 30px rgba(0,0,0,.2)}
 .sign p{max-width:56ch;font-family:var(--serif);font-size:19px}
 .cercle{background:var(--alt);color:var(--ink);border-bottom:1px solid var(--line)}
-.cercle .cgrid{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+.cercle .cgrid{grid-template-columns:minmax(0,220px) minmax(0,1fr);align-items:center}
+.ccover img{display:block;width:100%;height:auto;border:1px solid #5a5a5e;box-shadow:0 14px 34px rgba(0,0,0,.45)}
+.cercle .tease{font-style:italic}
+.cercle .btn{font-family:"Archivo",system-ui,sans-serif;font-size:15px}
 .cercle p{font-family:var(--serif);font-size:19px;max-width:56ch}
 .cercle .muted{color:var(--muted);font-family:inherit;font-size:14px}
 
@@ -128,7 +131,7 @@ a:hover{color:var(--redt)}
  .fan{height:clamp(300px,82vw,440px);order:-1}
  .bcv{max-width:260px}
  .fgrid{grid-template-columns:minmax(0,1fr)}
- .cercle .cgrid{grid-template-columns:minmax(0,1fr)}
+ .cercle .cgrid{grid-template-columns:minmax(0,1fr)}.ccover{max-width:180px}
 }
 @media(max-width:600px){
  .sign .sgrid{grid-template-columns:minmax(0,1fr)}.sign img{max-width:200px}

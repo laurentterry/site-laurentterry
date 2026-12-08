@@ -247,9 +247,11 @@ def index():
 
 <section class="band cercle" id="cercle">
   <div class="cgrid">
+    <a class="ccover" href="{CERCLE}" tabindex="-1" aria-hidden="true"><img src="images/pour-l-eternite.jpg" width="600" height="900" alt="" loading="lazy"></a>
     <div><h2 class="h2">Entrez dans le Cercle</h2>
-    <p>Ma lettre d’information, pour suivre l’écriture des prochains romans, les sorties et les coulisses. En vous inscrivant, vous recevez en cadeau ma nouvelle « Pour l’éternité ».</p></div>
-    <div><a class="btn pri" href="{CERCLE}">Recevoir ma nouvelle offerte</a><p class="small muted">Inscription gratuite, désinscription en un clic.</p></div>
+    <p class="tease">Los Angeles. Deux flics de la Criminelle sonnent à la porte d’une riche résidente. Les hommes qu’elle a aimés ont une fâcheuse tendance à s’évaporer…</p>
+    <p>Inscrivez-vous à ma lettre d’information et recevez en cadeau ma nouvelle <em>Pour l’éternité</em>. Vous suivrez aussi l’écriture des prochains romans, les sorties et les coulisses.</p>
+    <p><a class="btn pri" href="{CERCLE}">Recevoir ma nouvelle offerte</a></p><p class="small muted">Inscription gratuite, désinscription en un clic.</p></div>
   </div>
 </section>
 
