@@ -107,7 +107,7 @@ def cover(b, cls="cv", paper=False):
     return (f'<div class="{cls} tcv" style="--t:{b["tone"]}" role="img" aria-label="Couverture de {E(b["title"])}">'
             f'<span class="tn">Laurent <b>TERRY</b></span><span class="tt">{E(b["title"])}</span><span class="tl">{E(lab)}</span></div>')
 
-CF_TOKEN = "008ce07a6a8d4a6db7d5ef7412097a16"  # jeton Cloudflare Web Analytics
+CF_TOKEN = ""  # jeton Cloudflare Web Analytics
 
 import hashlib
 CSS_V = hashlib.md5(open(os.path.join(OUT, "css", "site.css"), "rb").read()).hexdigest()[:8]
@@ -312,7 +312,7 @@ def legal():
 <p><b>Éditeur du site :</b> Laurent Terry (nom de plume). Contact : {mail()}</p>
 <p><b>Hébergement :</b> GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis, github.com</p>
 <p><b>Propriété intellectuelle :</b> les textes, couvertures et photographies de ce site sont la propriété de leur auteur. Toute reproduction sans autorisation est interdite.</p>
-<p id="donnees"><b>Données personnelles :</b> ce site ne dépose aucun cookie. La fréquentation est mesurée de façon anonyme et agrégée avec Umami (Umami Software, Inc.) et Cloudflare Web Analytics (Cloudflare, Inc.), sans cookie ni identification des visiteurs. L’inscription à la newsletter est gérée par Mailchimp, selon sa propre politique de confidentialité.</p>
+<p id="donnees"><b>Données personnelles :</b> ce site ne dépose aucun cookie. La fréquentation est mesurée de façon anonyme et agrégée avec Umami (Umami Software, Inc.), sans cookie ni identification des visiteurs. L’inscription à la newsletter est gérée par Mailchimp, selon sa propre politique de confidentialité.</p>
 </div></section>
 ''' + foot()
 
