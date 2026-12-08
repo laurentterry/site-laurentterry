@@ -189,3 +189,5 @@ a:hover{color:var(--redt)}
 .suite{margin-top:28px}
 .faq .h3{margin:22px 0 6px}
 @media(max-width:700px){.offre .cgrid{display:block}.offre .ccover{float:left;width:92px;max-width:92px;margin:4px 16px 8px 0}.offre .tease{clear:both;padding-top:6px}.offre .h1{font-size:34px}}
+.stick{display:none}
+@media(max-width:700px){.stick.on{display:block;position:fixed;left:12px;right:12px;bottom:12px;z-index:50;text-align:center;padding:13px 16px;line-height:1.2;box-shadow:0 8px 24px rgba(0,0,0,.5)}}

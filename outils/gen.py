@@ -500,6 +500,7 @@ def offerte():
 <li><strong>En bonus</strong>, les premiers chapitres de <em>Lorsque le palmier pleure</em>, le premier tome des enquêtes de West Emerton.</li>
 <li><strong>Le Cercle</strong> : je vous écris quand j’ai quelque chose à raconter. Un nouveau roman, les coulisses de l’écriture, mes lectures du moment. Pas de publicité, et votre adresse n’est jamais partagée.</li>
 </ul>
+<p class="suite"><a class="btn pri" href="#inscription">Je veux la nouvelle</a></p>
 </div></section>
 <section class="band extrait"><div class="prose">
 <h2 class="h2">Les premières pages</h2>
@@ -512,6 +513,7 @@ def offerte():
 <img class="portrait" src="images/portrait.jpg" alt="Portrait de Laurent Terry" width="900" height="1119" loading="lazy">
 <p>Je m’appelle Laurent Terry et j’écris des thrillers. Mon premier roman, <em>Manipulé</em>, est paru chez Plon en 2009, puis chez Pocket. Depuis, j’ai notamment lancé la série des enquêtes de West Emerton, un journaliste de Miami qui perçoit le monde un peu trop fort. Le premier tome, <em>Lorsque le palmier pleure</em>, a reçu le Prix des Étoiles 2023 dans la catégorie Noir &amp; Suspense.</p>
 <p>Mes maîtres s’appellent Michael Connelly, Don Winslow et Stephen King. Si vous les aimez aussi, vous êtes au bon endroit.</p>
+<p class="suite"><a class="btn pri" href="#inscription">Rejoindre le Cercle</a></p>
 </div></section>
 <section class="band avis"><h2 class="h2">Ce qu’en disent les lecteurs</h2><div class="qs">{qs}</div>
 <p class="suite"><a class="btn pri" href="#inscription">Recevoir ma nouvelle offerte</a></p></section>
@@ -523,9 +525,12 @@ def offerte():
 <p>Liseuse (Kobo, Kindle), téléphone, tablette ou ordinateur : l’EPUB et le PDF sont fournis.</p>
 <h3 class="h3">Et si je ne veux plus recevoir vos lettres ?</h3>
 <p>Un lien de désinscription figure en bas de chaque e-mail. Un clic, et c’est fini. Vous gardez la nouvelle.</p>
+<p class="suite"><a class="btn pri" href="#inscription">Recevoir <em>Pour l’éternité</em> gratuitement</a></p>
 </div></section>
 </main>
 <footer class="foot band"><p class="muted small">© Laurent Terry · <a href="mentions-legales.html">Mentions légales</a> · <a href="index.html">Le site</a></p></footer>
+<a class="btn pri stick" id="stick" href="#inscription">Recevoir ma nouvelle offerte</a>
+<script>(function(){{var f=document.getElementById('inscription'),b=document.getElementById('stick');if(!('IntersectionObserver' in window))return;new IntersectionObserver(function(e){{b.classList.toggle('on',!e[0].isIntersecting&&e[0].boundingClientRect.top<0);}}).observe(f);}})();</script>
 <script>document.addEventListener('submit',function(e){{if(e.target.closest&&e.target.closest('.formkit-form')&&window.umami)umami.track('inscription-offerte');}},true);</script>
 </body>
 </html>
