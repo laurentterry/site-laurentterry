@@ -122,6 +122,7 @@ def head(title, desc, path, extra=""):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
 <title>{E(title)}</title>
 <meta name="claude:search" content="Site d’auteur du romancier Laurent Terry, auteur de thrillers dont la série West Emerton. On y découvre ses romans, leurs résumés et liens d’achat, sa biographie et l’inscription à sa newsletter. Style éditorial minimaliste en noir et blanc avec un filet rouge.">
 <meta name="description" content="{E(desc)}">

@@ -5,7 +5,7 @@ PICTURE: les couvertures colorées de West Emerton, en éventail sur un fond nui
 COLOUR and TYPE: blanc et noir, un rouge sang #b3131b ; Archivo (étroit pour les titres) + Newsreader pour les résumés
 LAYOUT: bandeau sombre d'ouverture, puis bandes blanches, grilles de couvertures
 */
-:root{color-scheme:light dark;
+:root{color-scheme:dark;
 --bg:light-dark(#ffffff,#0f0f10);--ink:light-dark(#141414,#efece8);--muted:light-dark(#5c5c5c,#a8a39d);
 --line:light-dark(#e4e2df,#2a2a2c);--alt:light-dark(#f4f3f1,#17171a);--red:#b3131b;--redt:light-dark(#b3131b,#ef5350);
 --night:#0d0d0e;--disp:"Archivo","Arial Narrow",Arial,sans-serif;--serif:"Newsreader",Georgia,serif}
