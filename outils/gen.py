@@ -117,7 +117,9 @@ def beacon():
     if not CF_TOKEN: return ""
     return "<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{\"token\": \"" + CF_TOKEN + "\"}'></script>\n"
 
-def head(title, desc, path, extra=""):
+PROMO = f'<p class="promo"><a href="{CERCLE}">Une nouvelle offerte : entrez dans le Cercle →</a></p>\n'
+
+def head(title, desc, path, extra="", promo=True):
     url = SITE + "/" + path
     return f'''<!DOCTYPE html>
 <html lang="fr">
@@ -142,11 +144,10 @@ def head(title, desc, path, extra=""):
 {beacon()}{extra}</head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
-<p class="promo"><a href="{CERCLE}">Une nouvelle offerte : entrez dans le Cercle →</a></p>
-<header class="top">
+{PROMO if promo else ""}<header class="top">
   <a class="sig" href="index.html" aria-label="Laurent Terry, romancier, accueil"><span class="sn">{SIG}</span></a>
   <nav class="nav" aria-label="Navigation principale">
-    <a href="lorsque-le-palmier-pleure.html">West Emerton</a><a href="romans.html">Romans</a><a href="bio.html">Biographie</a><a href="index.html#cercle">Newsletter</a><a href="contact.html">Contact</a>
+    <a href="lorsque-le-palmier-pleure.html">West Emerton</a><a href="romans.html">Romans</a><a href="bio.html">Biographie</a><a href="newsletter.html">Newsletter</a><a href="contact.html">Contact</a>
   </nav>
 </header>
 <main id="contenu">
@@ -245,15 +246,7 @@ def index():
   </div>
 </section>
 
-<section class="band cercle" id="cercle">
-  <div class="cgrid">
-    <a class="ccover" href="{CERCLE}" tabindex="-1" aria-hidden="true"><img src="images/pour-l-eternite.jpg" width="600" height="900" alt="" loading="lazy"></a>
-    <div><h2 class="h2">Entrez dans le Cercle</h2>
-    <p class="tease">Los Angeles. Deux flics de la Criminelle sonnent à la porte d’une riche résidente. Les hommes qu’elle a aimés ont une fâcheuse tendance à s’évaporer…</p>
-    <p>Inscrivez-vous à ma lettre d’information et recevez en cadeau ma nouvelle <em>Pour l’éternité</em>. Vous suivrez aussi l’écriture des prochains romans, les sorties et les coulisses.</p>
-    <p><a class="btn pri" href="{CERCLE}">Recevoir ma nouvelle offerte</a></p><p class="small muted">Inscription gratuite, désinscription en un clic.</p></div>
-  </div>
-</section>
+{cercle_block()}
 
 <section class="band" id="west-emerton">
   <div class="shead"><h2 class="h2">Les enquêtes de West Emerton</h2>
@@ -320,6 +313,21 @@ def legal():
 </div></section>
 ''' + foot()
 
+def cercle_block(h1=False):
+    b = f'''<section class="band cercle" id="cercle">
+  <div class="cgrid">
+    <a class="ccover" href="{CERCLE}" tabindex="-1" aria-hidden="true"><img src="images/pour-l-eternite.jpg" width="600" height="900" alt="" loading="lazy"></a>
+    <div><h2 class="h2">Entrez dans le Cercle</h2>
+    <p class="tease">Los Angeles. Deux flics de la Criminelle sonnent à la porte d’une riche résidente. Les hommes qu’elle a aimés ont une fâcheuse tendance à s’évaporer…</p>
+    <p>Inscrivez-vous à ma lettre d’information et recevez en cadeau ma nouvelle <em>Pour l’éternité</em>. Vous suivrez aussi l’écriture des prochains romans, les sorties et les coulisses.</p>
+    <p><a class="btn pri" href="{CERCLE}">Recevoir ma nouvelle offerte</a></p><p class="small muted">Inscription gratuite, désinscription en un clic.</p></div>
+  </div>
+</section>'''
+    return b.replace('<h2 class="h2">Entrez dans le Cercle</h2>', '<h1 class="h1">Entrez dans le Cercle</h1>') if h1 else b
+
+def newsletter():
+    return head("Newsletter · Laurent Terry", "Inscrivez-vous à la lettre d’information de Laurent Terry et recevez en cadeau sa nouvelle Pour l’éternité.", "newsletter", promo=False) + cercle_block(True) + foot()
+
 def telechargements():
     return head("Votre nouvelle offerte · Laurent Terry", "Téléchargement réservé aux membres du Cercle des lecteurs.", "telechargements", '<meta name="robots" content="noindex, nofollow">\n') + f'''
 <section class="band"><div class="dl">
@@ -342,7 +350,7 @@ def notfound():
 ''' + foot()
 
 files = {"index.html": index(), "romans.html": romans(), "bio.html": bio(),
-         "contact.html": contact(), "mentions-legales.html": legal(), "404.html": notfound(), "telechargements.html": telechargements()}
+         "contact.html": contact(), "mentions-legales.html": legal(), "404.html": notfound(), "telechargements.html": telechargements(), "newsletter.html": newsletter()}
 for b in BOOKS: files[b["slug"] + ".html"] = book_page(b)
 for n, c in files.items():
     open(os.path.join(OUT, n), "w", encoding="utf-8").write(c)
