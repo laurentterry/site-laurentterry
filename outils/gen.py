@@ -117,7 +117,7 @@ def beacon():
     if not CF_TOKEN: return ""
     return "<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{\"token\": \"" + CF_TOKEN + "\"}'></script>\n"
 
-PROMO = f'<p class="promo"><a href="{CERCLE}">Une nouvelle offerte : entrez dans le Cercle →</a></p>\n'
+PROMO = f'<p class="promo"><a href="{CERCLE}">Une nouvelle offerte : rejoignez le Cercle, ma&nbsp;newsletter&nbsp;→</a></p>\n'
 
 def head(title, desc, path, extra="", promo=True):
     url = SITE + "/" + path
@@ -319,7 +319,7 @@ def cercle_block(h1=False):
     <a class="ccover" href="{CERCLE}" tabindex="-1" aria-hidden="true"><img src="images/pour-l-eternite.jpg" width="600" height="900" alt="" loading="lazy"></a>
     <div><h2 class="h2">Entrez dans le Cercle</h2>
     <p class="tease">Los Angeles. Deux flics de la Criminelle sonnent à la porte d’une riche résidente. Les hommes qu’elle a aimés ont une fâcheuse tendance à s’évaporer…</p>
-    <p>Inscrivez-vous à ma lettre d’information et recevez en cadeau ma nouvelle <em>Pour l’éternité</em>. Vous suivrez aussi l’écriture des prochains romans, les sorties et les coulisses.</p>
+    <p>Le Cercle, c’est ma newsletter. Inscrivez-vous et recevez en cadeau ma nouvelle <em>Pour l’éternité</em>. Vous suivrez aussi l’écriture des prochains romans, les sorties et les coulisses.</p>
     <p><a class="btn pri" href="{CERCLE}">Recevoir ma nouvelle offerte</a></p><p class="small muted">Inscription gratuite, désinscription en un clic.</p></div>
   </div>
 </section>'''
@@ -332,7 +332,7 @@ AMAZON_AUTEUR = "https://www.amazon.fr/stores/Laurent-Terry/author/B004MQ8LMM"
 
 def liens():
     items = [
-        (CERCLE, "images/pour-l-eternite.jpg", "Recevoir ma nouvelle offerte", "« Pour l’éternité », en cadeau pour les membres du Cercle", True),
+        (CERCLE, "images/pour-l-eternite.jpg", "Recevoir ma nouvelle offerte", "« Pour l’éternité », en cadeau quand vous rejoignez le Cercle, ma newsletter", True),
         ("lorsque-le-palmier-pleure.html", "images/lorsque-le-palmier-pleure.jpg", "Commencer la série West Emerton", "Tome 1 : Lorsque le palmier pleure", False),
         (AMAZON_AUTEUR, "images/au-crepuscule-des-ames.jpg", "Tous mes livres sur Amazon", "Kindle et brochés", False),
         ("index.html", None, "Mon site", "laurentterry.com", False),
