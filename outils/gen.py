@@ -86,7 +86,8 @@ BOOKS = [
 SERIE = [b for b in BOOKS if b.get("serie")]
 AUTRES = [b for b in BOOKS if not b.get("serie")]
 
-CERCLE = "https://lp.laurentterry.com/cercle"
+CERCLE = "newsletter.html#inscription"
+KIT_FORM = "960867503b"  # formulaire Kit « Le Cercle (site) »
 SOCIAL = [("Instagram", "https://www.instagram.com/laurent.terry/"),
           ("TikTok", "https://www.tiktok.com/@laurent.terry"),
           ("Facebook", "https://www.facebook.com/laurentterry.officiel")]
@@ -312,7 +313,7 @@ def legal():
 <p><b>Éditeur du site :</b> Laurent Terry (nom de plume). Contact : {mail()}</p>
 <p><b>Hébergement :</b> GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis, github.com</p>
 <p><b>Propriété intellectuelle :</b> les textes, couvertures et photographies de ce site sont la propriété de leur auteur. Toute reproduction sans autorisation est interdite.</p>
-<p id="donnees"><b>Données personnelles :</b> ce site ne dépose aucun cookie. La fréquentation est mesurée de façon anonyme et agrégée avec Umami (Umami Software, Inc.), sans cookie ni identification des visiteurs. L’inscription à la newsletter est gérée par Mailchimp, selon sa propre politique de confidentialité.</p>
+<p id="donnees"><b>Données personnelles :</b> ce site ne dépose aucun cookie. La fréquentation est mesurée de façon anonyme et agrégée avec Umami (Umami Software, Inc.), sans cookie ni identification des visiteurs. L’inscription à la newsletter est gérée par Kit (ConvertKit LLC), selon sa propre politique de confidentialité : votre adresse e-mail n’y sert qu’à vous envoyer la newsletter, et vous pouvez vous désinscrire en un clic depuis chaque e-mail.</p>
 </div></section>
 ''' + foot()
 
@@ -326,7 +327,13 @@ def cercle_block(h1=False):
     <p><a class="btn pri" href="{CERCLE}">Recevoir ma nouvelle offerte</a></p><p class="small muted">Inscription gratuite, désinscription en un clic.</p></div>
   </div>
 </section>'''
-    return b.replace('<h2 class="h2">Entrez dans le Cercle</h2>', '<h1 class="h1">Entrez dans le Cercle</h1>') if h1 else b
+    if not h1:
+        return b
+    form = (f'<div class="kitform" id="inscription"><script async data-uid="{KIT_FORM}" src="https://laurent-terry.kit.com/{KIT_FORM}/index.js"></script>'
+            f'<noscript><p><a class="btn pri" href="https://laurent-terry.kit.com/{KIT_FORM}">Recevoir ma nouvelle offerte</a></p></noscript></div>')
+    b = b.replace(f'<p><a class="btn pri" href="{CERCLE}">Recevoir ma nouvelle offerte</a></p>', form)
+    b = b.replace(f'<a class="ccover" href="{CERCLE}"', '<a class="ccover" href="#inscription"')
+    return b.replace('<h2 class="h2">Entrez dans le Cercle</h2>', '<h1 class="h1">Entrez dans le Cercle</h1>')
 
 def newsletter():
     return head("Newsletter · Laurent Terry", "Inscrivez-vous à la lettre d’information de Laurent Terry et recevez en cadeau sa nouvelle Pour l’éternité.", "newsletter", promo=False) + cercle_block(True) + foot()
