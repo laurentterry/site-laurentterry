@@ -113,9 +113,12 @@ import hashlib
 CSS_V = hashlib.md5(open(os.path.join(OUT, "css", "site.css"), "rb").read()).hexdigest()[:8]
 SIG = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "signature.svg"), encoding="utf-8").read().replace(' role="img" aria-label="Laurent Terry"', ' aria-hidden="true" focusable="false"').replace("<title>Laurent Terry</title>", "")
 
+UMAMI_ID = "837202e0-f1ec-4602-8c82-d60b5249d740"  # Umami Cloud
+
 def beacon():
-    if not CF_TOKEN: return ""
-    return "<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{\"token\": \"" + CF_TOKEN + "\"}'></script>\n"
+    out = f'<script defer src="https://cloud.umami.is/script.js" data-website-id="{UMAMI_ID}"></script>\n' if UMAMI_ID else ""
+    if not CF_TOKEN: return out
+    return out + "<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{\"token\": \"" + CF_TOKEN + "\"}'></script>\n"
 
 PROMO = f'<p class="promo"><a href="{CERCLE}">Une nouvelle offerte : rejoignez le Cercle, ma&nbsp;newsletter&nbsp;→</a></p>\n'
 
@@ -309,7 +312,7 @@ def legal():
 <p><b>Éditeur du site :</b> Laurent Terry (nom de plume). Contact : {mail()}</p>
 <p><b>Hébergement :</b> GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis, github.com</p>
 <p><b>Propriété intellectuelle :</b> les textes, couvertures et photographies de ce site sont la propriété de leur auteur. Toute reproduction sans autorisation est interdite.</p>
-<p id="donnees"><b>Données personnelles :</b> ce site ne dépose aucun cookie. La fréquentation est mesurée de façon anonyme et agrégée avec Cloudflare Web Analytics (Cloudflare, Inc.), sans cookie ni identification des visiteurs. L’inscription à la newsletter est gérée par Mailchimp, selon sa propre politique de confidentialité.</p>
+<p id="donnees"><b>Données personnelles :</b> ce site ne dépose aucun cookie. La fréquentation est mesurée de façon anonyme et agrégée avec Umami (Umami Software, Inc.) et Cloudflare Web Analytics (Cloudflare, Inc.), sans cookie ni identification des visiteurs. L’inscription à la newsletter est gérée par Mailchimp, selon sa propre politique de confidentialité.</p>
 </div></section>
 ''' + foot()
 
