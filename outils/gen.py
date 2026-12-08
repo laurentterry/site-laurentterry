@@ -434,7 +434,10 @@ def telechargements():
 
 def notfound():
     # <base href="/"> : la page 404 peut être servie sous un sous-dossier (ex. /newsletter/x), les liens relatifs doivent partir de la racine
-    return head("Page introuvable · Laurent Terry", "Page introuvable.", "404").replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<base href="/">', 1) + '''
+    return head("Page introuvable · Laurent Terry", "Page introuvable.", "404").replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<base href="/">', 1).replace(
+        f'data-website-id="{UMAMI_ID}">',
+        # pas de visite comptée : seulement un événement avec l'adresse demandée (repérer les liens cassés)
+        f'data-website-id="{UMAMI_ID}" data-auto-track="false" onload="umami.track(\'page-introuvable\', {{chemin: location.pathname + location.search}})">', 1) + '''
 <section class="band"><div class="prose"><h1 class="h1">Page introuvable</h1>
 <p>Cette page n’existe pas ou plus. Revenez à <a href="index.html">l’accueil</a> ou découvrez <a href="romans.html">mes romans</a>.</p></div></section>
 ''' + foot()
