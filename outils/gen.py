@@ -443,7 +443,7 @@ def notfound():
 ''' + foot()
 
 # Page d'atterrissage pour la publicité (Facebook) : hors menu, hors sitemap, noindex
-KIT_FORM_PUB = KIT_FORM  # à remplacer par le formulaire Kit dédié « Facebook »
+KIT_FORM_PUB = "b4ae27a7d8"  # formulaire Kit « Le Cercle (Facebook) », id 10304323
 EXTRAIT = [
  "Sur le seuil, Mina Wanders les toisait.",
  "Elle portait un maillot de bain doré, largement échancré, comme si recevoir la police au sortir de la piscine allait de soi. Juchée sur ses escarpins, elle les dominait d’une bonne tête.",
