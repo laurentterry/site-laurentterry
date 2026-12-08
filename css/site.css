@@ -179,3 +179,13 @@ a:hover{color:var(--redt)}
 .kitform .formkit-input{font-size:16px!important;min-height:46px}
 .kitform .formkit-submit{font-weight:600!important;min-height:46px}
 .kitform .formkit-powered-by-convertkit-container{justify-content:flex-start!important;margin:8px 0 0!important}
+/* Page d'atterrissage /offerte */
+.offre .eyebrow{margin:0 0 6px}
+.offre .h1{margin-top:0}
+.offre-liste{font-family:var(--serif);font-size:19px;line-height:1.6;padding-left:1.2em}
+.offre-liste li{margin-bottom:12px}
+.extrait{background:var(--alt);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.extrait .sep{text-align:center;color:var(--muted)}
+.suite{margin-top:28px}
+.faq .h3{margin:22px 0 6px}
+@media(max-width:700px){.offre .cgrid{display:block}.offre .ccover{float:left;width:92px;max-width:92px;margin:4px 16px 8px 0}.offre .tease{clear:both;padding-top:6px}.offre .h1{font-size:34px}}
