@@ -150,3 +150,8 @@ a:hover{color:var(--redt)}
 .promo{margin:0;background:var(--red);color:#fff;text-align:center;font-size:14px;font-weight:600}
 .promo a{display:block;padding:9px 16px;text-decoration:none;color:#fff}
 .promo a:hover{text-decoration:underline;color:#fff}
+/* Page de téléchargement */
+.dl{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.dl .cover{width:100%;height:auto;box-shadow:0 14px 34px rgba(0,0,0,.45)}
+.dl .prose{margin:0}
+@media (max-width:760px){.dl{grid-template-columns:minmax(0,1fr)}.dl .cover{max-width:220px}}

@@ -320,7 +320,9 @@ def legal():
 
 def telechargements():
     return head("Votre nouvelle offerte · Laurent Terry", "Téléchargement réservé aux membres du Cercle des lecteurs.", "telechargements", '<meta name="robots" content="noindex, nofollow">\n') + f'''
-<section class="band"><div class="prose">
+<section class="band"><div class="dl">
+<img class="cover" src="images/pour-l-eternite.jpg" width="600" height="900" alt="Couverture de la nouvelle Pour l’éternité, de Laurent Terry">
+<div class="prose">
 <h1 class="h1">Merci, et bienvenue dans le Cercle</h1>
 <p>Voici la nouvelle que je vous ai promise. Elle se lit d’une traite, idéalement un soir où rien ne presse.</p>
 <h2>Pour l’éternité</h2>
@@ -328,7 +330,7 @@ def telechargements():
 <p class="small muted">EPUB : pour les liseuses (Kobo, Kindle via « Send to Kindle », Apple Livres…) et les applications de lecture. PDF : pour lire sur ordinateur, tablette ou téléphone, ou pour imprimer.</p>
 <p>Si elle vous a plu, la série des enquêtes de West Emerton commence avec <a href="lorsque-le-palmier-pleure.html">Lorsque le palmier pleure</a>.</p>
 <p>Bonne lecture,<br>Laurent</p>
-</div></section>
+</div></div></section>
 ''' + foot()
 
 def notfound():
