@@ -333,6 +333,44 @@ def newsletter():
 
 AMAZON_AUTEUR = "https://www.amazon.fr/stores/Laurent-Terry/author/B004MQ8LMM"
 
+def pasmoi():
+    return f"""<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Statistiques · Laurent Terry</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,300..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css?v={CSS_V}">
+</head>
+<body class="liens">
+<main>
+<span class="sn lsig">{SIG}</span>
+<p class="lsub" id="etat">…</p>
+<p><button class="btn pri" id="bt" type="button"></button></p>
+<p class="small muted">À ouvrir une fois sur chaque appareil et chaque navigateur. Si tu vides les données du navigateur, il faudra repasser ici.</p>
+<p><a href="index.html">Retour au site</a></p>
+</main>
+<script>
+(function(){{
+  var k='umami.disabled', e=document.getElementById('etat'), b=document.getElementById('bt');
+  function off(){{ try{{return localStorage.getItem(k)==='1';}}catch(x){{return false;}} }}
+  function maj(){{
+    if(off()){{ e.textContent='C’est fait : tes visites sur cet appareil ne sont plus comptées dans Umami.'; b.textContent='Recompter mes visites'; }}
+    else {{ e.textContent='Tes visites sur cet appareil sont comptées dans Umami.'; b.textContent='Ne plus compter mes visites'; }}
+  }}
+  b.onclick=function(){{ try{{ if(off()) localStorage.removeItem(k); else localStorage.setItem(k,'1'); }}catch(x){{}} maj(); }};
+  if(!off() && location.hash!=='#garder'){{ try{{localStorage.setItem(k,'1');}}catch(x){{}} }}
+  maj();
+}})();
+</script>
+</body>
+</html>
+"""
+
 def liens():
     items = [
         (CERCLE, "images/pour-l-eternite.jpg", "Recevoir ma nouvelle offerte", "« Pour l’éternité », en cadeau quand vous rejoignez le Cercle, ma newsletter", True),
@@ -394,12 +432,12 @@ def notfound():
 ''' + foot()
 
 files = {"index.html": index(), "romans.html": romans(), "bio.html": bio(),
-         "contact.html": contact(), "mentions-legales.html": legal(), "404.html": notfound(), "telechargements.html": telechargements(), "newsletter.html": newsletter(), "liens.html": liens()}
+         "contact.html": contact(), "mentions-legales.html": legal(), "404.html": notfound(), "telechargements.html": telechargements(), "newsletter.html": newsletter(), "liens.html": liens(), "pas-moi.html": pasmoi()}
 for b in BOOKS: files[b["slug"] + ".html"] = book_page(b)
 for n, c in files.items():
     open(os.path.join(OUT, n), "w", encoding="utf-8").write(c)
 
-pages = [""] + [n[:-5] for n in files if n not in ("index.html", "404.html", "telechargements.html", "liens.html")]
+pages = [""] + [n[:-5] for n in files if n not in ("index.html", "404.html", "telechargements.html", "liens.html", "pas-moi.html")]
 open(os.path.join(OUT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{SITE}/{p}</loc></url>\n" for p in pages) + "</urlset>\n")
 open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
 open(os.path.join(OUT, "_redirects"), "w").write("/elementor-494  /normalite  301\n/elementor-494/  /normalite  301\n/?page_id=322  /bio  301\n")
