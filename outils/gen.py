@@ -139,7 +139,7 @@ def head(title, desc, path, extra=""):
 {beacon()}{extra}</head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
-<p class="promo"><a href="{CERCLE}">Deux nouvelles offertes : entrez dans le Cercle →</a></p>
+<p class="promo"><a href="{CERCLE}">Une nouvelle offerte : entrez dans le Cercle →</a></p>
 <header class="top">
   <a class="sig" href="index.html" aria-label="Laurent Terry, romancier, accueil"><span class="sn">{SIG}</span></a>
   <nav class="nav" aria-label="Navigation principale">
@@ -245,8 +245,8 @@ def index():
 <section class="band cercle" id="cercle">
   <div class="cgrid">
     <div><h2 class="h2">Entrez dans le Cercle</h2>
-    <p>Ma lettre d’information, pour suivre l’écriture des prochains romans, les sorties et les coulisses. En vous inscrivant, vous recevez deux nouvelles offertes.</p></div>
-    <div><a class="btn pri" href="{CERCLE}">Recevoir mes deux nouvelles</a><p class="small muted">Inscription gratuite, désinscription en un clic.</p></div>
+    <p>Ma lettre d’information, pour suivre l’écriture des prochains romans, les sorties et les coulisses. En vous inscrivant, vous recevez une nouvelle inédite, « Pour l’éternité ».</p></div>
+    <div><a class="btn pri" href="{CERCLE}">Recevoir ma nouvelle offerte</a><p class="small muted">Inscription gratuite, désinscription en un clic.</p></div>
   </div>
 </section>
 
@@ -315,6 +315,19 @@ def legal():
 </div></section>
 ''' + foot()
 
+def telechargements():
+    return head("Votre nouvelle offerte · Laurent Terry", "Téléchargement réservé aux membres du Cercle des lecteurs.", "telechargements", '<meta name="robots" content="noindex, nofollow">\n') + f'''
+<section class="band"><div class="prose">
+<h1 class="h1">Merci, et bienvenue dans le Cercle</h1>
+<p>Voici la nouvelle que je vous ai promise. Elle se lit d’une traite, idéalement un soir où rien ne presse.</p>
+<h2>Pour l’éternité</h2>
+<div class="buy"><a class="btn pri" href="files/pour-l-eternite.epub" download>Télécharger en EPUB (liseuse)</a><a class="btn ghost" href="files/pour-l-eternite.pdf" download>Télécharger en PDF</a></div>
+<p class="small muted">EPUB : pour les liseuses (Kobo, Kindle via « Send to Kindle », Apple Livres…) et les applications de lecture. PDF : pour lire sur ordinateur, tablette ou téléphone, ou pour imprimer.</p>
+<p>Si elle vous a plu, la série des enquêtes de West Emerton commence avec <a href="lorsque-le-palmier-pleure.html">Lorsque le palmier pleure</a>.</p>
+<p>Bonne lecture,<br>Laurent</p>
+</div></section>
+''' + foot()
+
 def notfound():
     return head("Page introuvable · Laurent Terry", "Page introuvable.", "404") + '''
 <section class="band"><div class="prose"><h1 class="h1">Page introuvable</h1>
@@ -322,12 +335,12 @@ def notfound():
 ''' + foot()
 
 files = {"index.html": index(), "romans.html": romans(), "bio.html": bio(),
-         "contact.html": contact(), "mentions-legales.html": legal(), "404.html": notfound()}
+         "contact.html": contact(), "mentions-legales.html": legal(), "404.html": notfound(), "telechargements.html": telechargements()}
 for b in BOOKS: files[b["slug"] + ".html"] = book_page(b)
 for n, c in files.items():
     open(os.path.join(OUT, n), "w", encoding="utf-8").write(c)
 
-pages = [""] + [n[:-5] for n in files if n not in ("index.html", "404.html")]
+pages = [""] + [n[:-5] for n in files if n not in ("index.html", "404.html", "telechargements.html")]
 open(os.path.join(OUT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{SITE}/{p}</loc></url>\n" for p in pages) + "</urlset>\n")
 open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
 open(os.path.join(OUT, "_redirects"), "w").write("/elementor-494  /normalite  301\n/elementor-494/  /normalite  301\n/?page_id=322  /bio  301\n")
