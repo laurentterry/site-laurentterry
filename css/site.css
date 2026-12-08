@@ -50,6 +50,7 @@ a:hover{color:var(--redt)}
 .btn.pri{background:var(--red);border-color:var(--red);color:#fff}
 .btn.pri:hover{background:#8f0f15;color:#fff}
 .btn.ghost{color:#fff}
+.btn.line{color:var(--ink)}.btn.line:hover{color:var(--redt)}
 .btn.off{opacity:.45;cursor:not-allowed}
 .todo{display:inline-block;background:#fde68a;color:#3b2f00;font:600 13px/1.3 system-ui,sans-serif;padding:3px 8px;margin:4px 0;border-radius:3px}
 
