@@ -442,13 +442,107 @@ def notfound():
 <p>Cette page n’existe pas ou plus. Revenez à <a href="index.html">l’accueil</a> ou découvrez <a href="romans.html">mes romans</a>.</p></div></section>
 ''' + foot()
 
+# Page d'atterrissage pour la publicité (Facebook) : hors menu, hors sitemap, noindex
+KIT_FORM_PUB = KIT_FORM  # à remplacer par le formulaire Kit dédié « Facebook »
+EXTRAIT = [
+ "Sur le seuil, Mina Wanders les toisait.",
+ "Elle portait un maillot de bain doré, largement échancré, comme si recevoir la police au sortir de la piscine allait de soi. Juchée sur ses escarpins, elle les dominait d’une bonne tête.",
+ "Tom en resta muet.",
+ "Elle leur tendit une main fine, à la peau opaline. Trois de ses doigts portaient des bagues presque identiques, ornées de gros diamants d’un bleu sombre, assez inhabituel.",
+ "— Mina Wanders, annonça-t-elle comme une évidence. Que puis-je pour vous, messieurs ?",
+ "Tom serra la main tendue, mais ce fut Harvey qui répondit.",
+ "— Nous travaillons pour la police de L.A., madame, vous nous avez téléphoné.",
+ "— Ah, bien sûr, je vous en prie, entrez.",
+ "Elle fit volte-face, et les précéda dans un dédale de couloirs jusqu’à atteindre une porte vitrée qui donnait sur le jardin et sa piscine. L’eau avait le même éclat que les cailloux qui décoraient la main de la propriétaire.",
+ "— Je vous en prie, installez-vous, je suis à vous dans un instant.",
+ "Elle disparut. Quelques secondes plus tard, un type arriva avec un plateau. Une carrure de bodybuilder, un sourire d’escort boy, et une large cicatrice en plein milieu du visage.",
+ "Il déposa le thé et les gâteaux secs, dévisagea les deux flics d’un air soupçonneux, puis déguerpit sans un mot.",
+ "Le monde à l’envers.",
+ "[…]",
+ "Mina Wanders fit enfin son apparition. Elle avait revêtu un peignoir de soie blanche et s’assit face à eux.",
+ "— Robert vous a proposé quelque chose ?",
+ "— Inutile, nous sommes en service, madame, fit Tom pour reprendre la main. C’est bien vous qui avez appelé, n’est-ce pas ?",
+ "— Oui. Je crois bien que mon mari a disparu.",
+ "Tom n’aurait pu en témoigner devant une cour de justice, mais il aurait juré qu’en prononçant ces mots, elle souriait. Un sourire carnassier.",
+]
+
+def offerte():
+    import re
+    form = (f'<div class="kitform" id="inscription"><script async data-uid="{KIT_FORM_PUB}" src="https://laurent-terry.kit.com/{KIT_FORM_PUB}/index.js"></script>'
+            f'<noscript><p><a class="btn pri" href="https://laurent-terry.kit.com/{KIT_FORM_PUB}">Recevoir ma nouvelle offerte</a></p></noscript></div>')
+    h = head("Pour l’éternité, une nouvelle offerte · Laurent Terry",
+             "Recevez gratuitement Pour l’éternité, une nouvelle noire de Laurent Terry, en rejoignant le Cercle, sa newsletter.",
+             "offerte", '<meta name="robots" content="noindex, nofollow">\n', promo=False)
+    h = re.sub(r'\s*<nav class="nav".*?</nav>', '', h, flags=re.S)
+    ext = "".join(f'<p class="sep">{E(t)}</p>' if t == "[…]" else f"<p>{E(t)}</p>" for t in EXTRAIT)
+    avis = [("Pour les amateurs de polar, à lire de toute urgence !", "Patrick, lecteur Amazon, à propos de Lorsque le palmier pleure"),
+            ("Accrochez-vous, sensations garanties.", "Darki19, lecteur Amazon, à propos de Et le soleil se meurt"),
+            ("Un des romans qui démontrent que les Français savent faire des thrillers « à l’américaine ». Passionnant du début à la fin.", "Pif2501, Polars Pourpres")]
+    qs = "".join(f'<figure class="q"><blockquote>« {E(t)} »</blockquote><figcaption>{E(a)}</figcaption></figure>' for t, a in avis)
+    return h + f'''
+<section class="band cercle offre">
+  <div class="cgrid">
+    <div class="ccover"><img src="images/pour-l-eternite.jpg" width="600" height="900" alt="Couverture de la nouvelle Pour l’éternité"></div>
+    <div>
+    <p class="eyebrow">Nouvelle inédite · offerte</p>
+    <h1 class="h1">Pour l’éternité</h1>
+    <p class="tease">Los Angeles. Deux flics de la Criminelle sonnent chez une riche résidente d’un quartier huppé. Son mari a disparu. Elle n’a pas l’air si triste. Et les hommes qu’elle a aimés ont une fâcheuse tendance à s’évaporer…</p>
+    <p>Laissez-moi votre adresse e-mail et je vous envoie la nouvelle, en EPUB et en PDF, dès que vous aurez confirmé votre inscription.</p>
+    {form}
+    <p class="small muted">Gratuit. Vous rejoignez le Cercle, ma newsletter. Désinscription en un clic, à tout moment.</p>
+    </div>
+  </div>
+</section>
+<section class="band"><div class="prose">
+<h2 class="h2">Ce que vous recevez</h2>
+<ul class="offre-liste">
+<li><strong><em>Pour l’éternité</em></strong>, une nouvelle noire d’une vingtaine de minutes de lecture, à dévorer d’une traite.</li>
+<li><strong>En bonus</strong>, les premiers chapitres de <em>Lorsque le palmier pleure</em>, le premier tome des enquêtes de West Emerton.</li>
+<li><strong>Le Cercle</strong> : je vous écris quand j’ai quelque chose à raconter. Un nouveau roman, les coulisses de l’écriture, mes lectures du moment. Pas de publicité, et votre adresse n’est jamais partagée.</li>
+</ul>
+<p class="suite"><a class="btn pri" href="#inscription">Je veux la nouvelle</a></p>
+</div></section>
+<section class="band extrait"><div class="prose">
+<h2 class="h2">Les premières pages</h2>
+<p class="small muted">Lieutenants Tom Spiegel et Gaylord Harvey, LAPD, section criminelle. Une résidence privée, maison numéro 36.</p>
+{ext}
+<p class="suite"><a class="btn pri" href="#inscription">Lire la suite, c’est gratuit</a></p>
+</div></section>
+<section class="band"><div class="prose">
+<h2 class="h2">Qui suis-je ?</h2>
+<img class="portrait" src="images/portrait.jpg" alt="Portrait de Laurent Terry" width="900" height="1119" loading="lazy">
+<p>Je m’appelle Laurent Terry et j’écris des thrillers. Mon premier roman, <em>Manipulé</em>, est paru chez Plon en 2009, puis chez Pocket. Depuis, j’ai notamment lancé la série des enquêtes de West Emerton, un journaliste de Miami qui perçoit le monde un peu trop fort. Le premier tome, <em>Lorsque le palmier pleure</em>, a reçu le Prix des Étoiles 2023 dans la catégorie Noir &amp; Suspense.</p>
+<p>Mes maîtres s’appellent Michael Connelly, Don Winslow et Stephen King. Si vous les aimez aussi, vous êtes au bon endroit.</p>
+<p class="suite"><a class="btn pri" href="#inscription">Rejoindre le Cercle</a></p>
+</div></section>
+<section class="band avis"><h2 class="h2">Ce qu’en disent les lecteurs</h2><div class="qs">{qs}</div>
+<p class="suite"><a class="btn pri" href="#inscription">Recevoir ma nouvelle offerte</a></p></section>
+<section class="band"><div class="prose faq">
+<h2 class="h2">Questions fréquentes</h2>
+<h3 class="h3">Pourquoi un e-mail de confirmation ?</h3>
+<p>Pour être sûr que l’adresse est bien la vôtre. Cliquez sur le lien qu’il contient : la nouvelle arrive juste après. Rien reçu au bout de quelques minutes ? Regardez dans les courriers indésirables ou l’onglet Promotions.</p>
+<h3 class="h3">Sur quoi la lire ?</h3>
+<p>Liseuse (Kobo, Kindle), téléphone, tablette ou ordinateur : l’EPUB et le PDF sont fournis.</p>
+<h3 class="h3">Et si je ne veux plus recevoir vos lettres ?</h3>
+<p>Un lien de désinscription figure en bas de chaque e-mail. Un clic, et c’est fini. Vous gardez la nouvelle.</p>
+<p class="suite"><a class="btn pri" href="#inscription">Recevoir <em>Pour l’éternité</em> gratuitement</a></p>
+</div></section>
+</main>
+<footer class="foot band"><p class="muted small">© Laurent Terry · <a href="mentions-legales.html">Mentions légales</a> · <a href="index.html">Le site</a></p></footer>
+<a class="btn pri stick" id="stick" href="#inscription">Recevoir ma nouvelle offerte</a>
+<script>(function(){{var f=document.getElementById('inscription'),b=document.getElementById('stick');if(!('IntersectionObserver' in window))return;new IntersectionObserver(function(e){{b.classList.toggle('on',!e[0].isIntersecting&&e[0].boundingClientRect.top<0);}}).observe(f);}})();</script>
+<script>document.addEventListener('submit',function(e){{if(e.target.closest&&e.target.closest('.formkit-form')&&window.umami)umami.track('inscription-offerte');}},true);</script>
+</body>
+</html>
+'''
+
 files = {"index.html": index(), "romans.html": romans(), "bio.html": bio(),
-         "contact.html": contact(), "mentions-legales.html": legal(), "404.html": notfound(), "telechargements.html": telechargements(), "newsletter.html": newsletter(), "liens.html": liens(), "pas-moi.html": pasmoi()}
+         "contact.html": contact(), "mentions-legales.html": legal(), "404.html": notfound(), "telechargements.html": telechargements(), "newsletter.html": newsletter(), "liens.html": liens(), "pas-moi.html": pasmoi(), "offerte.html": offerte()}
 for b in BOOKS: files[b["slug"] + ".html"] = book_page(b)
 for n, c in files.items():
     open(os.path.join(OUT, n), "w", encoding="utf-8").write(c)
 
-pages = [""] + [n[:-5] for n in files if n not in ("index.html", "404.html", "telechargements.html", "liens.html", "pas-moi.html")]
+pages = [""] + [n[:-5] for n in files if n not in ("index.html", "404.html", "telechargements.html", "liens.html", "pas-moi.html", "offerte.html")]
 open(os.path.join(OUT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{SITE}/{p}</loc></url>\n" for p in pages) + "</urlset>\n")
 open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
 open(os.path.join(OUT, "_redirects"), "w").write("/elementor-494  /normalite  301\n/elementor-494/  /normalite  301\n/?page_id=322  /bio  301\n")
