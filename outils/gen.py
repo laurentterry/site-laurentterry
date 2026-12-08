@@ -433,7 +433,8 @@ def telechargements():
 ''' + foot()
 
 def notfound():
-    return head("Page introuvable · Laurent Terry", "Page introuvable.", "404") + '''
+    # <base href="/"> : la page 404 peut être servie sous un sous-dossier (ex. /newsletter/x), les liens relatifs doivent partir de la racine
+    return head("Page introuvable · Laurent Terry", "Page introuvable.", "404").replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<base href="/">', 1) + '''
 <section class="band"><div class="prose"><h1 class="h1">Page introuvable</h1>
 <p>Cette page n’existe pas ou plus. Revenez à <a href="index.html">l’accueil</a> ou découvrez <a href="romans.html">mes romans</a>.</p></div></section>
 ''' + foot()
@@ -450,6 +451,9 @@ open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\n\nSi
 open(os.path.join(OUT, "_redirects"), "w").write("/elementor-494  /normalite  301\n/elementor-494/  /normalite  301\n/?page_id=322  /bio  301\n")
 open(os.path.join(OUT, "CNAME"), "w").write("laurentterry.com\n")
 open(os.path.join(OUT, ".nojekyll"), "w").write("")
+# Ancienne page d'inscription Mailchimp (lp.laurentterry.com/cercle, redirigé par Ionos vers www.laurentterry.com/cercle)
+os.makedirs(os.path.join(OUT, "cercle"), exist_ok=True)
+open(os.path.join(OUT, "cercle", "index.html"), "w", encoding="utf-8").write('<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Le Cercle · Laurent Terry</title><link rel="canonical" href="' + SITE + '/newsletter"><meta http-equiv="refresh" content="0; url=/newsletter#inscription"><meta name="robots" content="noindex"></head><body><p><a href="/newsletter#inscription">Rejoindre le Cercle, ma newsletter</a></p></body></html>')
 os.makedirs(os.path.join(OUT, "elementor-494"), exist_ok=True)
 open(os.path.join(OUT, "elementor-494", "index.html"), "w", encoding="utf-8").write('<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Normalité · Laurent Terry</title><link rel="canonical" href="' + SITE + '/normalite"><meta http-equiv="refresh" content="0; url=/normalite"><meta name="robots" content="noindex"></head><body><p><a href="/normalite">Normalité</a></p></body></html>')
 open(os.path.join(OUT, "favicon.svg"), "w").write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="#fff"/><rect x="5" y="5" width="3" height="22" fill="#b3131b"/><text x="11" y="24" font-family="Arial,Helvetica,sans-serif" font-weight="800" font-size="20" fill="#111">T</text></svg>')
