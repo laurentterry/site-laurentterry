@@ -172,3 +172,10 @@ a:hover{color:var(--redt)}
 .lk.pri{background:var(--red);border-color:var(--red)}.lk.pri small{color:#f3d6d7}.lk.pri:hover{background:#8f0f15}
 .lkx{width:44px;text-align:center;font-size:22px;color:var(--red);flex:none}
 .lsoc{margin-top:28px;display:flex;gap:18px;font-size:14px}.lsoc a{color:var(--muted)}
+/* Formulaire Kit (newsletter) */
+.kitform{margin:18px 0 4px;max-width:560px}
+.kitform .formkit-form{font-family:"Archivo",system-ui,sans-serif!important;background:transparent!important}
+.kitform .formkit-form [data-style="clean"]{padding:0!important}
+.kitform .formkit-input{font-size:16px!important;min-height:46px}
+.kitform .formkit-submit{font-weight:600!important;min-height:46px}
+.kitform .formkit-powered-by-convertkit-container{justify-content:flex-start!important;margin:8px 0 0!important}
