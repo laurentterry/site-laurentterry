@@ -109,6 +109,8 @@ def cover(b, cls="cv", paper=False):
 
 CF_TOKEN = "008ce07a6a8d4a6db7d5ef7412097a16"  # jeton Cloudflare Web Analytics
 
+import hashlib
+CSS_V = hashlib.md5(open(os.path.join(OUT, "css", "site.css"), "rb").read()).hexdigest()[:8]
 SIG = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "signature.svg"), encoding="utf-8").read().replace(' role="img" aria-label="Laurent Terry"', ' aria-hidden="true" focusable="false"').replace("<title>Laurent Terry</title>", "")
 
 def beacon():
@@ -136,7 +138,7 @@ def head(title, desc, path, extra=""):
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,300..800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/site.css?v={CSS_V}">
 {beacon()}{extra}</head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
