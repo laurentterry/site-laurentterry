@@ -8,6 +8,22 @@ E = html.escape
 def az(asin): return f"https://www.amazon.fr/dp/{asin}"
 def azs(q): return "https://www.amazon.fr/s?k=" + q.replace(" ", "+")
 
+def jpg_size(f):
+    """Largeur et hauteur réelles d'une image JPEG (pour ne pas rogner les couvertures)."""
+    try:
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "images", f), "rb") as fh:
+            d = fh.read()
+        i = 2
+        while i < len(d):
+            if d[i] != 0xFF: i += 1; continue
+            m = d[i + 1]
+            if m in (0xC0, 0xC1, 0xC2):
+                return int.from_bytes(d[i + 7:i + 9], "big"), int.from_bytes(d[i + 5:i + 7], "big")
+            i += 2 + int.from_bytes(d[i + 2:i + 4], "big")
+    except OSError:
+        pass
+    return 640, 960
+
 BOOKS = [
   dict(slug="lorsque-le-palmier-pleure", title="Lorsque le palmier pleure", serie=1, year="2022",
        cover="lorsque-le-palmier-pleure.jpg", paper="lorsque-le-palmier-pleure-papier.jpg", tone="#c2410c",
@@ -61,7 +77,7 @@ BOOKS = [
        accroche="Et si les émotions disparaissaient ?",
        resume=["Reclus sous un dôme de métal gigantesque, les survivants d’une épidémie mondiale sont contraints de prendre chaque jour NORMALITÉ, un antidote qui les protège du virus, mais inhibe les émotions humaines les plus élémentaires (amour, haine, colère).",
                "Dans ce monde aseptisé, Adam subit plus que les autres les effets de NORMALITÉ : depuis sa naissance, il n’a jamais éprouvé la moindre émotion. À présent adulte, et en apparence intégré, un événement inattendu va, le jour de ses vingt-cinq ans, écarter le voile de mensonge qui nimbe ce monde clos, et lui permettre de ressentir enfin le bruissement de la vie."],
-       buy=[("Voir sur Amazon", azs("Laurent Terry Normalité"))],
+       buy=[("Voir sur Amazon", az("B086FXR3H1"))],
        avis=[("Voilà une très bonne surprise dans le monde des récits de dystopie !", "Inès, lectrice Amazon"),
              ("J’aime beaucoup cette façon de présenter un récit pertinent afin de nous faire réfléchir sur nous-mêmes, la société et ses débordements et notre avenir proche. Je vous le conseille donc sans hésiter (…)", "Kazcook, lectrice Babelio")]),
   dict(slug="usurpe", title="Usurpé", year="2011", editor="Plon", cover="usurpe.jpg", tone="#7f1d1d",
@@ -70,7 +86,8 @@ BOOKS = [
        resume=["Brillant homme d’affaires de San Francisco, Thomas Eckelton ouvre les yeux ce matin-là sur un véritable cauchemar : il est au cœur d’El Paraíso, le tentaculaire bidonville de Bogotá, une des villes les plus dangereuses au monde.",
                "Il n’a ni papiers d’identité ni argent. Il est seul, dans un univers ultra violent. Comble de l’horreur, il découvre qu’il a changé de visage !",
                "Pourquoi l’a-t-on abandonné dans la métropole de tous les dangers ? Comment revenir dans la société lorsqu’on a perdu son identité ? Comment lutter contre ceux qui, dans l’ombre, ont tout fait pour vous détruire ?"],
-       buy=[("Voir sur Amazon", azs("Laurent Terry Usurpé"))],
+       buy=[("Broché", az("2259210309")),
+            ("Kobo", "https://www.kobo.com/fr/fr/ebook/usurpe"), ("Fnac", "https://www.fnac.com/a2649011/Collectif-Usurpe")],
        avis=[("Un des romans qui démontrent que les Français savent faire des thrillers « à l’américaine ». Passionnant du début à la fin.", "Pif2501, Polars Pourpres"),
              ("Tout s’enchaîne, pas de temps mort, on fonce, on VEUT savoir qui est derrière tout ça (…)", "Micelnat, lecteur Babelio")]),
   dict(slug="manipule", title="Manipulé", year="2009", editor="Plon", cover="manipule.jpg", tone="#1e293b",
@@ -103,7 +120,8 @@ def todo(t): return f'<span class="todo">À compléter : {E(t)}</span>'
 def cover(b, cls="cv", paper=False):
     f = b.get("paper") if paper else b.get("cover")
     if f:
-        return f'<img class="{cls}" src="images/{f}" alt="Couverture de {E(b["title"])}" width="640" height="960" loading="lazy">'
+        w, h = jpg_size(f)
+        return f'<img class="{cls}" src="images/{f}" alt="Couverture de {E(b["title"])}" width="{w}" height="{h}" loading="lazy">'
     lab = "Les enquêtes de West Emerton" if b.get("serie") else (b.get("editor") or "Roman")
     return (f'<div class="{cls} tcv" style="--t:{b["tone"]}" role="img" aria-label="Couverture de {E(b["title"])}">'
             f'<span class="tn">Laurent <b>TERRY</b></span><span class="tt">{E(b["title"])}</span><span class="tl">{E(lab)}</span></div>')
