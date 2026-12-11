@@ -79,6 +79,7 @@ a:hover{color:var(--redt)}
 .ct{font-family:var(--disp);font-stretch:85%;font-weight:700;font-size:18px;line-height:1.2}
 .cs{font-size:14px;color:var(--muted)}
 .cv{aspect-ratio:2/3;width:100%;object-fit:cover;background:var(--alt)}
+img.cv{aspect-ratio:auto;height:auto}
 
 /* Couverture typographique (romans sans visuel fourni) */
 .tcv{display:flex;flex-direction:column;justify-content:space-between;padding:12% 10%;background:var(--t);color:#fff;text-align:center}
